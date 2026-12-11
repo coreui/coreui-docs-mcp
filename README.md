@@ -42,6 +42,24 @@ Add to the MCP servers config (`claude_desktop_config.json`, `.cursor/mcp.json`,
 }
 ```
 
+### Codex
+
+```bash
+codex mcp add coreui-docs -- npx -y @coreui/docs-mcp --framework react
+```
+
+or in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.coreui-docs]
+command = "npx"
+args = ["-y", "@coreui/docs-mcp", "--framework", "react"]
+```
+
+Codex asks before it calls a tool of the server. A non-interactive `codex exec`
+run has nobody to ask and cancels the call ("interactive approval is unavailable
+in exec mode"); start such a run with `--approve-for-me`.
+
 ## Configuration
 
 | Flag                 | Env                       | Default                       | Description                                                                                                                     |
